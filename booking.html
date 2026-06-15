@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись | Ваш Бренд</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo">Ваш Бренд</div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="services.html">Услуги</a>
+                <a href="booking.html" class="active">Запись</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>Записаться на консультацию</h2>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <label>ФИО *</label>
+                    <input type="text" id="fullname" placeholder="Иванов Иван Иванович" required>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="tel" id="phone" placeholder="+7(999)-123-45-67" required>
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" placeholder="ivan@example.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Выберите услугу *</label>
+                    <select id="service" required>
+                        <option value="">-- выберите --</option>
+                        <option value="basic">Базовый пакет</option>
+                        <option value="advanced">Продвинутый</option>
+                        <option value="vip">VIP-обслуживание</option>
+                    </select>
+                    <div class="error-message" id="serviceError"></div>
+                </div>
+
+                <div class="form-group checkbox">
+                    <label>
+                        <input type="checkbox" id="consent" required>
+                        Я согласен на обработку персональных данных *
+                    </label>
+                    <div class="error-message" id="consentError"></div>
+                </div>
+
+                <button type="submit" class="btn-primary">Отправить заявку</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-contacts">
+                <p>г. Москва, ул. Ваша, д. 1</p>
+                <p>+7 (495) 123-45-67</p>
+                <p>info@yourcompany.ru</p>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 Ваш Бренд</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function validateFullname(name) {
+            return /^[А-Яа-яЁё\s]+$/.test(name) && name.trim().length > 2;
+        }
+        function validatePhone(phone) {
+            return /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/.test(phone);
+        }
+        function validateEmail(email) {
+            return /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/.test(email);
+        }
+
+        const form = document.getElementById('bookingForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            const fullname = document.getElementById('fullname').value;
+            const nameError = document.getElementById('nameError');
+            if (!validateFullname(fullname)) {
+                nameError.innerText = 'Только кириллица и пробелы';
+                isValid = false;
+            } else nameError.innerText = '';
+
+            const phone = document.getElementById('phone').value;
+            const phoneError = document.getElementById('phoneError');
+            if (!validatePhone(phone)) {
+                phoneError.innerText = 'Формат: +7(XXX)-XXX-XX-XX';
+                isValid = false;
+            } else phoneError.innerText = '';
+
+            const email = document.getElementById('email').value;
+            const emailError = document.getElementById('emailError');
+            if (!validateEmail(email)) {
+                emailError.innerText = 'Некорректный email';
+                isValid = false;
+            } else emailError.innerText = '';
+
+            const service = document.getElementById('service').value;
+            const serviceError = document.getElementById('serviceError');
+            if (!service) {
+                serviceError.innerText = 'Выберите услугу';
+                isValid = false;
+            } else serviceError.innerText = '';
+
+            const consent = document.getElementById('consent').checked;
+            const consentError = document.getElementById('consentError');
+            if (!consent) {
+                consentError.innerText = 'Необходимо согласие';
+                isValid = false;
+            } else consentError.innerText = '';
+
+            if (isValid) {
+                alert(`Заявка принята!\n${fullname}\n${phone}\n${email}\nУслуга: ${service}`);
+                // Для реальной отправки добавьте form.submit() или fetch
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Главная | Название компании</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========== НАСТРОЙТЕ ЭТОТ БЛОК ПОД СВОЮ ТЕМУ ========== -->
+    <!-- Логотип, название компании, меню -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">Ваш Бренд</div>  <!-- Меняйте здесь -->
+            <nav>
+                <a href="index.html" class="active">Главная</a>
+                <a href="services.html">Услуги</a>   <!-- или "Курсы" -->
+                <a href="booking.html">Запись</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Герой: девиз и кнопка -->
+        <section class="hero">
+            <div class="container">
+                <h1>Достигайте целей с нами</h1>         <!-- девиз -->
+                <p>Профессионально, удобно, результативно</p> <!-- подзаголовок -->
+                <a href="booking.html" class="btn-primary">Записаться на бесплатную консультацию</a>
+            </div>
+        </section>
+
+        <!-- Преимущества компании (3 штуки) -->
+        <section class="advantages">
+            <div class="container">
+                <h2>Почему выбирают нас</h2>
+                <div class="advantages-grid">
+                    <div class="advantage-item">
+                        <div class="advantage-icon"></div>
+                        <h3>Опыт 10+ лет</h3>
+                        <p>Тысячи довольных клиентов и реальные результаты.</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon"></div>
+                        <h3>Гибкий график</h3>
+                        <p>Занимайтесь в удобное время, онлайн или офлайн.</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon"></div>
+                        <h3>Прозрачные цены</h3>
+                        <p>Фиксированная стоимость, скидки и акции.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Слайдер с отзывами -->
+        <section class="testimonials">
+            <div class="container">
+                <h2>Отзывы клиентов</h2>
+                <div class="slider-container">
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="testimonial-card">
+                            <p>«Отличный сервис! Всё чётко, быстро, результат превзошёл ожидания.»</p>
+                            <h4>— Анна К.</h4>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>«Очень доволен сотрудничеством. Рекомендую всем друзьям.»</p>
+                            <h4>— Дмитрий В.</h4>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>«Профессионалы своего дела. Буду обращаться ещё.»</p>
+                            <h4>— Елена П.</h4>
+                        </div>
+                    </div>
+                    <button class="slider-btn prev" id="prevBtn">‹</button>
+                    <button class="slider-btn next" id="nextBtn">›</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер (контакты) -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-contacts">
+                <p>г. Москва, ул. Ваша, д. 1</p>
+                <p> +7 (495) 123-45-67</p>
+                <p>info@yourcompany.ru</p>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 Ваш Бренд</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Простой слайдер (работает на любом количестве отзывов)
+        const track = document.getElementById('sliderTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+        const cards = document.querySelectorAll('.testimonial-card');
+        const cardWidth = cards[0]?.offsetWidth + 32 || 400;
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+        }
+        if (cards.length) {
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % cards.length;
+                updateSlider();
+            });
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+                updateSlider();
+            });
+            window.addEventListener('resize', () => {
+                const newWidth = cards[0].offsetWidth + 32;
+                if (newWidth !== cardWidth) updateSlider();
+            });
+        }
+    </script>
+</body>
+</html>

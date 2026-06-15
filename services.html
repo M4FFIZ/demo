@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | Ваш Бренд</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo">Ваш Бренд</div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="services.html" class="active">Услуги</a>
+                <a href="booking.html">Запись</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>Наши услуги</h2>
+            <div class="services-grid">
+                <!-- Карточка услуги 1 (меняйте под себя) -->
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x150?text=Service+1" alt="Услуга 1">
+                    <h3>Базовый пакет</h3>
+                    <p class="price">от 1 000 ₽</p>
+                    <p>Описание услуги: что входит, для кого подходит.</p>
+                </div>
+                <!-- Карточка услуги 2 -->
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x150?text=Service+2" alt="Услуга 2">
+                    <h3>Продвинутый</h3>
+                    <p class="price">от 2 500 ₽</p>
+                    <p>Расширенный набор опций, индивидуальный подход.</p>
+                </div>
+                <!-- Карточка услуги 3 -->
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x150?text=Service+3" alt="Услуга 3">
+                    <h3>VIP-обслуживание</h3>
+                    <p class="price">от 5 000 ₽</p>
+                    <p>Персональный менеджер, приоритетное выполнение.</p>
+                </div>
+            </div>
+
+            <!-- Калькулятор примерной стоимости -->
+            <div class="calculator">
+                <h3>Калькулятор стоимости</h3>
+                <div class="calc-form">
+                    <label>Длительность (часов):</label>
+                    <select id="duration">
+                        <option value="1">1 час</option>
+                        <option value="2">2 часа</option>
+                        <option value="3">3 часа</option>
+                    </select>
+
+                    <label>Количество занятий:</label>
+                    <input type="number" id="lessons" value="4" min="1" max="50">
+
+                    <label>Тариф:</label>
+                    <select id="tariff">
+                        <option value="1">Эконом</option>
+                        <option value="1.3">Стандарт</option>
+                        <option value="1.8">Премиум</option>
+                    </select>
+
+                    <div class="calc-result">
+                        <span>Примерная стоимость:</span>
+                        <strong id="totalPrice">0 ₽</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-contacts">
+                <p> ул. Ваша, д. 1</p>
+                <p> +88888888888888888</p>
+                <p> info@yourcompany.ru</p>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 Ваш Бренд</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Калькулятор: базовая цена за 1 час по тарифу "Эконом" = 500 ₽
+        const basePrice = 500;
+        function updatePrice() {
+            const duration = parseFloat(document.getElementById('duration').value);
+            const lessons = parseInt(document.getElementById('lessons').value);
+            const tariff = parseFloat(document.getElementById('tariff').value);
+            const total = basePrice * duration * lessons * tariff;
+            document.getElementById('totalPrice').innerText = Math.round(total) + ' ₽';
+        }
+        document.getElementById('duration').addEventListener('change', updatePrice);
+        document.getElementById('lessons').addEventListener('input', updatePrice);
+        document.getElementById('tariff').addEventListener('change', updatePrice);
+        updatePrice();
+    </script>
+</body>
+</html>

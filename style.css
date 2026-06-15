@@ -1,0 +1,322 @@
+/* RESET & базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Хедер */
+header {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+nav a {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: #334155;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav a:hover, nav a.active {
+    color: #2563eb;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 4px;
+}
+
+/* Герой */
+.hero {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    padding: 12px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #eab308;
+    transform: scale(1.02);
+}
+
+/* Преимущества */
+.advantages {
+    background: white;
+    padding: 40px 0;
+    margin-bottom: 20px;
+}
+
+.advantages h2, .testimonials h2, .services-grid + h2, .calculator h3 {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.advantages-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.advantage-item {
+    flex: 1 1 260px;
+    background: #f1f5f9;
+    padding: 24px;
+    border-radius: 24px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.advantage-item:hover {
+    transform: translateY(-5px);
+}
+
+.advantage-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+
+.testimonials {
+    padding: 40px 0;
+    background: #eef2ff;
+}
+
+.slider-container {
+    position: relative;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.testimonial-card {
+    flex: 0 0 calc(100% - 32px);
+    margin-right: 32px;
+    background: white;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.slider-btn.prev { left: 10px; }
+.slider-btn.next { right: 10px; }
+.slider-btn:hover { background: #2563eb; }
+
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.service-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-card img {
+    width: 100%;
+    height: auto;
+}
+
+.service-card h3, .service-card p {
+    padding: 0 16px;
+}
+
+.price {
+    font-weight: bold;
+    color: #2563eb;
+    margin-top: 8px;
+}
+
+/* Калькулятор */
+.calculator {
+    background: white;
+    padding: 24px;
+    border-radius: 24px;
+    margin: 40px 0;
+}
+
+.calc-form {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.calc-form select, .calc-form input {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+}
+
+.calc-result {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* Форма записи */
+.booking-form {
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 32px;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
+/* Футер */
+footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    margin-top: 60px;
+    padding: 32px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-contacts p {
+    margin: 8px 0;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .header-flex {
+        flex-direction: column;
+        gap: 12px;
+    }
+    nav a {
+        margin: 0 10px;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .booking-form {
+        padding: 20px;
+    }
+}
